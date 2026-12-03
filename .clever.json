@@ -1,0 +1,12 @@
+{
+  "apps": [
+    {
+      "app_id": "app_73aa5403-87ce-428c-99f6-3984568d8b47",
+      "org_id": "user_72de2901-5ad6-4e4b-9563-b0ad9d9ad84e",
+      "deploy_url": "https://push-n3-par-clevercloud-customers.services.clever-cloud.com/app_73aa5403-87ce-428c-99f6-3984568d8b47.git",
+      "git_ssh_url": "git+ssh://git@push-n3-par-clevercloud-customers.services.clever-cloud.com/app_73aa5403-87ce-428c-99f6-3984568d8b47.git",
+      "name": "dog-trotter",
+      "alias": "dog-trotter"
+    }
+  ]
+}
