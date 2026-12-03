@@ -87,13 +87,13 @@ test:
 production:
   primary:
     <<: *default
-    url: <%= ENV["DATABASE_URL"] %>
+    url: <%= ENV["DATABASE_URL"] || ENV["POSTGRESQL_ADDON_URI"] %>
   cache:
     <<: *default
-    url: <%= ENV["DATABASE_URL"] %>
+    url: <%= ENV["DATABASE_URL"] || ENV["POSTGRESQL_ADDON_URI"] %>
   queue:
     <<: *default
-    url: <%= ENV["DATABASE_URL"] %>
+    url: <%= ENV["DATABASE_URL"] || ENV["POSTGRESQL_ADDON_URI"] %>
   cable:
     <<: *default
-    url: <%= ENV["DATABASE_URL"] %>
+    url: <%= ENV["DATABASE_URL"] || ENV["POSTGRESQL_ADDON_URI"] %>
