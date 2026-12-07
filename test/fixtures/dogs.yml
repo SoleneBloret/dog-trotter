@@ -1,0 +1,7 @@
+# Bob n'a pas encore de chien (premier passage).
+rex:
+  user: alice
+  name: Rex
+  breed: Beagle
+  sex: male
+  size: medium

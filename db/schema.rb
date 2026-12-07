@@ -10,9 +10,20 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_03_173656) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_160629) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "dogs", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "name", null: false
+    t.string "breed"
+    t.integer "sex", null: false
+    t.integer "size", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_dogs_on_user_id", unique: true
+  end
 
   create_table "solid_cable_messages", force: :cascade do |t|
     t.binary "channel", null: false
@@ -54,7 +65,29 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_173656) do
     t.datetime "remember_created_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "first_name", null: false
+    t.string "last_name", null: false
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
+
+  create_table "walks", force: :cascade do |t|
+    t.bigint "dog_id", null: false
+    t.decimal "start_lat", precision: 10, scale: 6, null: false
+    t.decimal "start_lng", precision: 10, scale: 6, null: false
+    t.integer "target_duration"
+    t.integer "target_distance"
+    t.integer "activity", null: false
+    t.integer "seed"
+    t.integer "planned_distance"
+    t.jsonb "route_geojson"
+    t.datetime "started_at"
+    t.datetime "ended_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["dog_id"], name: "index_walks_on_dog_id"
+  end
+
+  add_foreign_key "dogs", "users"
+  add_foreign_key "walks", "dogs"
 end
