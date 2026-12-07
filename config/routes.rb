@@ -4,6 +4,11 @@ Rails.application.routes.draw do
 
   # Ressource au singulier : un seul chien par utilisateur en V1 (/dog/new, /dog/edit).
   resource :dog, only: [ :new, :create, :edit, :update ]
+
+  resources :walks, only: [ :create, :show ] do
+    # « Autre parcours » / « Réessayer » : nouvelle boucle avec les mêmes critères.
+    patch :reroute, on: :member
+  end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

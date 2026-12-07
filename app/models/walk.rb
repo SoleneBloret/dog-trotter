@@ -40,6 +40,27 @@ class Walk < ApplicationRecord
     (target_duration / 60.0 * speed_kmh * 1000).round
   end
 
+  # Demande une boucle à openrouteservice et la garde sur la balade.
+  # Un nouveau seed donne une autre boucle avec les mêmes critères (« Autre parcours »).
+  # Renvoie false si aucun parcours n'a pu être calculé : la balade reste sans tracé.
+  def generate_route!(seed: RoundTripGenerator.random_seed, generator: RoundTripGenerator.new)
+    result = generator.call(lat: start_lat, lng: start_lng, length: estimated_distance, seed: seed)
+    update!(seed: seed, route_geojson: result.geojson, planned_distance: result.distance)
+  rescue RoundTripGenerator::Error => e
+    Rails.logger.warn("[Walk##{id}] #{e.class} : #{e.message}")
+    update!(seed: seed, route_geojson: nil, planned_distance: nil)
+    false
+  end
+
+  def route? = route_geojson.present?
+
+  # Durée estimée (minutes) de la boucle réellement tracée, avec la vitesse de référence.
+  def planned_duration
+    return estimated_duration unless planned_distance && speed_kmh
+
+    (planned_distance / 1000.0 / speed_kmh * 60).round
+  end
+
   private
 
   def speed_kmh
