@@ -1,0 +1,6 @@
+morning:
+  dog: rex
+  start_lat: 48.856600
+  start_lng: 2.352200
+  target_duration: 30
+  activity: walk

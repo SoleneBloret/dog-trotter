@@ -1,0 +1,14 @@
+<%= simple_form_for(dog, url: dog_path) do |f| %>
+  <%= f.error_notification %>
+
+  <div class="form-inputs">
+    <%= f.input :name, label: "Nom", required: true, autofocus: true %>
+    <%= f.input :breed, label: "Race", required: false %>
+    <%= f.input :sex, label: "Sexe", as: :radio_buttons, collection: dog_sex_options, required: true %>
+    <%= f.input :size, label: "Gabarit", as: :radio_buttons, collection: dog_size_options, required: true %>
+  </div>
+
+  <div class="form-actions">
+    <%= f.button :submit, submit_label, class: "btn btn-primary w-100" %>
+  </div>
+<% end %>

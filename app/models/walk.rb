@@ -1,0 +1,54 @@
+class Walk < ApplicationRecord
+  # Vitesses de référence (km/h), cf. specs V1.
+  SPEEDS_KMH = { "walk" => 4.5, "run" => 8.0 }.freeze
+  DURATIONS = [15, 20, 30, 45, 60, 90].freeze # minutes
+
+  belongs_to :dog
+
+  enum :activity, { walk: 0, run: 1 }, validate: true
+
+  validates :start_lat, :start_lng, presence: true
+  validates :target_duration, :target_distance,
+            numericality: { only_integer: true, greater_than: 0 }, allow_nil: true
+  validate :target_duration_or_distance_present
+
+  # Pas de colonne status : l'état se déduit des dates.
+  def status
+    if ended_at then :finished
+    elsif started_at then :in_progress
+    else :generated
+    end
+  end
+
+  def generated? = status == :generated
+  def in_progress? = status == :in_progress
+  def finished? = status == :finished
+
+  # Durée estimée (minutes) : la cible si elle est donnée, sinon déduite de la distance.
+  def estimated_duration
+    return target_duration if target_duration
+    return unless target_distance && speed_kmh
+
+    (target_distance / 1000.0 / speed_kmh * 60).round
+  end
+
+  # Distance estimée (mètres) : la cible si elle est donnée, sinon déduite de la durée.
+  def estimated_distance
+    return target_distance if target_distance
+    return unless target_duration && speed_kmh
+
+    (target_duration / 60.0 * speed_kmh * 1000).round
+  end
+
+  private
+
+  def speed_kmh
+    SPEEDS_KMH[activity]
+  end
+
+  def target_duration_or_distance_present
+    return if target_duration.present? || target_distance.present?
+
+    errors.add(:base, "Indiquez une durée ou une distance")
+  end
+end
