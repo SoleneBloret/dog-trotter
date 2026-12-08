@@ -8,4 +8,14 @@ class User < ApplicationRecord
   has_many :walks, through: :dog
 
   validates :first_name, :last_name, presence: true
+
+  # Les 3 chiffres du tableau de bord : balades terminées dans le mois, distance (m), temps (min).
+  def monthly_stats(at = Time.current)
+    month_walks = walks.finished.where(ended_at: at.all_month)
+    {
+      count: month_walks.size,
+      distance: month_walks.sum(:planned_distance),
+      minutes: (month_walks.sum { |walk| walk.ended_at - walk.started_at } / 60).round
+    }
+  end
 end

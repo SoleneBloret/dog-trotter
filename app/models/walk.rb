@@ -13,6 +13,8 @@ class Walk < ApplicationRecord
             numericality: { only_integer: true, greater_than: 0 }, allow_nil: true
   validate :target_duration_or_distance_present
 
+  scope :finished, -> { where.not(ended_at: nil) }
+
   # Pas de colonne status : l'état se déduit des dates.
   def status
     if ended_at then :finished

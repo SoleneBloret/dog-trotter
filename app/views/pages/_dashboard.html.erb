@@ -1,0 +1,50 @@
+<% stats = current_user.monthly_stats %>
+<% first_walk = !current_user.walks.finished.exists? %>
+
+<div class="screen">
+  <div class="d-flex flex-column gap-2">
+    <h1 class="mb-0">Bienvenue, <%= current_user.first_name %> !</h1>
+    <p class="lead-petrol">
+      <%= first_walk ? "#{current_user.dog.name} est #{current_user.dog.female? ? "prête" : "prêt"} pour sa première balade." : "Prêts pour une balade avec #{current_user.dog.name} ?" %>
+    </p>
+  </div>
+
+  <section class="sticker-card" aria-labelledby="next-walk">
+    <% if first_walk %>
+      <h2 id="next-walk">Votre première boucle</h2>
+      <p>Choisissez un temps ou une distance : on trace une boucle qui part de chez vous et y revient.</p>
+    <% else %>
+      <h2 id="next-walk">Une nouvelle boucle vous attend</h2>
+      <p>Choisissez votre temps, on s'occupe du chemin.</p>
+      <div class="dashboard__map"><%= render "loop_illustration", height: 150 %></div>
+    <% end %>
+    <%= link_to new_walk_path, class: "btn btn-primary" do %>
+      <%= icon(:route, size: 20) %>Partir en balade
+    <% end %>
+  </section>
+
+  <section class="d-flex flex-column gap-3" aria-labelledby="this-month">
+    <div class="d-flex align-items-baseline justify-content-between">
+      <h2 id="this-month" class="dashboard__subtitle mb-0">Ce mois-ci</h2>
+      <span class="text-petrol small"><%= month_label %></span>
+    </div>
+    <div class="stat-row">
+      <div class="stat-tile stat-tile--outlined">
+        <span class="stat-tile__label">Balades</span>
+        <strong class="stat-tile__value"><%= stats[:count] %></strong>
+      </div>
+      <div class="stat-tile stat-tile--outlined">
+        <span class="stat-tile__label">Distance</span>
+        <strong class="stat-tile__value"><%= distance_label(stats[:distance]) %></strong>
+      </div>
+      <div class="stat-tile stat-tile--outlined">
+        <span class="stat-tile__label">Temps</span>
+        <strong class="stat-tile__value"><%= stats[:minutes].zero? ? "0 h" : duration_label(stats[:minutes]) %></strong>
+      </div>
+    </div>
+    <% if first_walk %>
+      <p class="text-petrol small mb-0">Vos chiffres se rempliront après votre première balade.</p>
+    <% end %>
+  </section>
+  <%# Le lien « Mes balades » arrivera avec l'écran Historique (US 9). %>
+</div>
