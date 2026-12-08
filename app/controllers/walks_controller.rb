@@ -1,5 +1,14 @@
 class WalksController < ApplicationController
-  before_action :set_walk, only: %i[show reroute]
+  before_action :set_walk, only: %i[show reroute start]
+
+  # Écran « Critères de balade » : 45 min (ou 3 km) à pied par défaut, ou les critères de la balade affichée.
+  def new
+    @walk = current_user.dog.walks.new(target_duration: 45, target_distance: 3000, activity: :walk)
+    return unless params[:walk]
+
+    @walk.target_duration = nil if prefill_params[:target_distance].present?
+    @walk.assign_attributes(prefill_params)
+  end
 
   def create
     @walk = current_user.dog.walks.new(walk_params)
@@ -7,7 +16,7 @@ class WalksController < ApplicationController
       @walk.generate_route!
       redirect_to @walk
     else
-      redirect_to root_path, alert: @walk.errors.full_messages.to_sentence
+      render :new, status: :unprocessable_content
     end
   end
 
@@ -23,13 +32,31 @@ class WalksController < ApplicationController
     end
   end
 
+  def start
+    if @walk.start!
+      redirect_to @walk, notice: "C'est parti ! Bonne balade."
+    else
+      redirect_to @walk, alert: "Cette balade ne peut pas démarrer."
+    end
+  end
+
   private
 
   def set_walk
     @walk = current_user.walks.find(params[:id])
   end
 
+  # Le formulaire envoie la durée et la distance : seul le critère du mode choisi est gardé.
   def walk_params
-    params.require(:walk).permit(:start_lat, :start_lng, :target_duration, :target_distance, :activity)
+    attributes = params.require(:walk).permit(:start_lat, :start_lng, :target_duration, :target_distance, :activity)
+    case params[:mode]
+    when "distance" then attributes.except(:target_duration)
+    when "duration" then attributes.except(:target_distance)
+    else attributes
+    end
+  end
+
+  def prefill_params
+    params.require(:walk).permit(:target_duration, :target_distance, :activity)
   end
 end

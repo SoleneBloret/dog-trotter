@@ -2,12 +2,13 @@ class Walk < ApplicationRecord
   # Vitesses de référence (km/h), cf. specs V1.
   SPEEDS_KMH = { "walk" => 4.5, "run" => 8.0 }.freeze
   DURATIONS = [15, 20, 30, 45, 60, 90].freeze # minutes
+  DISTANCES = [1000, 2000, 3000, 5000, 8000, 10_000].freeze # mètres (à valider)
 
   belongs_to :dog
 
   enum :activity, { walk: 0, run: 1 }, validate: true
 
-  validates :start_lat, :start_lng, presence: true
+  validate :start_position_present
   validates :target_duration, :target_distance,
             numericality: { only_integer: true, greater_than: 0 }, allow_nil: true
   validate :target_duration_or_distance_present
@@ -61,7 +62,20 @@ class Walk < ApplicationRecord
     (planned_distance / 1000.0 / speed_kmh * 60).round
   end
 
+  # « Démarrer » : la balade passe en cours.
+  def start!
+    return false unless generated? && route?
+
+    update!(started_at: Time.current)
+  end
+
   private
+
+  def start_position_present
+    return if start_lat.present? && start_lng.present?
+
+    errors.add(:base, "Votre position de départ est introuvable")
+  end
 
   def speed_kmh
     SPEEDS_KMH[activity]
