@@ -46,5 +46,10 @@
       <p class="text-petrol small mb-0">Vos chiffres se rempliront après votre première balade.</p>
     <% end %>
   </section>
-  <%# Le lien « Mes balades » arrivera avec l'écran Historique (US 9). %>
+
+  <%= link_to walks_path, class: "plain-card dashboard__history" do %>
+    <span class="icon-badge icon-badge--md"><%= icon(:history) %></span>
+    <span class="flex-grow-1">Mes balades</span>
+    <span class="text-petrol"><%= icon(:chevron, size: 20) %></span>
+  <% end %>
 </div>

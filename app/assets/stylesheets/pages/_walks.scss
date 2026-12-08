@@ -116,3 +116,62 @@
   line-height: 1.5;
   color: $petrol;
 }
+
+// Historique « Mes balades » (maquettes « Historique » et « Historique · vide »).
+.walk-history {
+  gap: 22px;
+}
+
+.walk-history__month {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.walk-history__list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.walk-history__item {
+  padding: 14px;
+
+  &:hover { color: $burgundy; border-color: $petrol; }
+}
+
+.walk-history__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  strong { font-size: 15px; }
+  span { font-size: 13px; color: $petrol; }
+}
+
+.walk-history-empty {
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding-top: 60px;
+  text-align: center;
+
+  h2 { margin: 0; font-size: 26px; font-weight: 800; }
+  p { margin: 0; max-width: 280px; font-size: 15px; color: $petrol; }
+}
+
+.walk-history-empty__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 28px;
+  background: $peony;
+  color: $burgundy;
+}

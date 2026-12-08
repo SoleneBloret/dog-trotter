@@ -5,7 +5,8 @@ Rails.application.routes.draw do
   # Ressource au singulier : un seul chien par utilisateur en V1 (/dog/new, /dog/edit).
   resource :dog, only: [ :new, :create, :edit, :update ]
 
-  resources :walks, only: [ :new, :create, :show ] do
+  # index : l'historique « Mes balades » (balades terminées).
+  resources :walks, only: [ :index, :new, :create, :show ] do
     member do
       # « Autre parcours » / « Réessayer » : nouvelle boucle avec les mêmes critères.
       patch :reroute

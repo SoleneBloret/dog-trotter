@@ -1,0 +1,47 @@
+<%# Écran 10 « Historique » : balades terminées, chacune ouvrant son rapport. %>
+<% content_for :title, "Mes balades · Dog Trotter" %>
+<% content_for :header do %>
+  <header class="app-header">
+    <%= link_to root_path, class: "icon-button", aria: { label: "Retour à l'accueil" } do %>
+      <%= icon(:back) %>
+    <% end %>
+    <h1 class="app-header__title mb-0">Mes balades</h1>
+    <span class="app-header__spacer" aria-hidden="true"></span>
+  </header>
+<% end %>
+
+<% if @walks_by_month.empty? %>
+  <div class="screen walk-history-empty">
+    <span class="walk-history-empty__badge"><%= icon(:paw, size: 48) %></span>
+    <h2>Aucune balade pour l'instant</h2>
+    <p>Vos rapports de balade apparaîtront ici dès votre première sortie avec <%= current_user.dog.name %>.</p>
+    <%= link_to new_walk_path, class: "btn btn-primary align-self-stretch" do %>
+      <%= icon(:paw, size: 20) %>Partir en balade
+    <% end %>
+  </div>
+<% else %>
+  <div class="screen walk-history">
+    <% @walks_by_month.each do |month, walks| %>
+      <section class="walk-history__month" aria-labelledby="month-<%= month.strftime("%Y-%m") %>">
+        <div class="d-flex align-items-baseline justify-content-between gap-2">
+          <h2 id="month-<%= month.strftime("%Y-%m") %>" class="dashboard__subtitle mb-0"><%= month_label(month) %></h2>
+          <span class="text-petrol small"><%= month_summary_label(walks) %></span>
+        </div>
+        <ul class="walk-history__list">
+          <% walks.each do |walk| %>
+            <li>
+              <%= link_to walk_path(walk), class: "plain-card walk-history__item" do %>
+                <span class="icon-badge"><%= icon(:route) %></span>
+                <span class="walk-history__text">
+                  <strong><%= walk_day_label(walk.ended_at) %></strong>
+                  <span><%= distance_label(walk.walked_distance) %> · <%= duration_label(walk.elapsed_minutes) %> · <%= activity_label(walk.activity) %></span>
+                </span>
+                <span class="text-petrol"><%= icon(:chevron, size: 20) %></span>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      </section>
+    <% end %>
+  </div>
+<% end %>

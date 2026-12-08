@@ -1,6 +1,12 @@
 class WalksController < ApplicationController
   before_action :set_walk, only: %i[show reroute start finish]
 
+  # Écran « Mes balades » : les balades terminées, de la plus récente à la plus ancienne, groupées par mois.
+  def index
+    @walks_by_month = current_user.walks.finished.order(ended_at: :desc)
+                                  .group_by { |walk| walk.ended_at.beginning_of_month }
+  end
+
   # Écran « Critères de balade » : 45 min (ou 3 km) à pied par défaut, ou les critères de la balade affichée.
   def new
     @walk = current_user.dog.walks.new(target_duration: 45, target_distance: 3000, activity: :walk)
