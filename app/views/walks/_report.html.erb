@@ -1,0 +1,79 @@
+<%# Écran 9 « Rapport » : la balade terminée. %>
+<% content_for :title, "Rapport de balade · Dog Trotter" %>
+<% content_for :header do %>
+  <header class="app-header">
+    <%= link_to root_path, class: "icon-button", aria: { label: "Retour à l'accueil" } do %>
+      <%= icon(:back) %>
+    <% end %>
+    <span class="app-header__title">Rapport</span>
+    <span class="app-header__spacer" aria-hidden="true"></span>
+  </header>
+<% end %>
+
+<div class="screen walk-report">
+  <div class="d-flex flex-column align-items-start gap-2">
+    <span class="tag">Balade terminée</span>
+    <h1 class="mb-0">Bravo, <%= walk.dog.name %> et vous !</h1>
+    <span class="walk-report__meta">
+      <%= icon(:calendar, size: 18) %><%= walk_date_label(walk.ended_at) %> · <%= activity_label(walk.activity) %>
+    </span>
+  </div>
+
+  <% if walk.route? %>
+    <div class="walk-report__map"
+         data-controller="route-map"
+         data-route-map-lat-value="<%= walk.start_lat %>"
+         data-route-map-lng-value="<%= walk.start_lng %>"
+         data-route-map-geojson-value="<%= walk.route_geojson.to_json %>"
+         role="img"
+         aria-label="Carte de la boucle effectuée">
+    </div>
+  <% end %>
+
+  <section class="walk-report__figures" aria-label="Temps, distance et vitesse">
+    <div class="d-flex flex-column gap-2">
+      <h2 class="walk-report__label">Temps</h2>
+      <div class="stat-row">
+        <div class="stat-tile">
+          <span class="stat-tile__label">Estimé</span>
+          <strong class="stat-tile__value"><%= duration_label(walk.planned_duration) %></strong>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-tile__label">Réel</span>
+          <strong class="stat-tile__value"><%= duration_label(walk.elapsed_minutes) %></strong>
+        </div>
+      </div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-tile">
+        <span class="stat-tile__label"><%= icon(:route, size: 18) %>Distance</span>
+        <strong class="stat-tile__value"><%= distance_label(walk.walked_distance) %></strong>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-tile__label"><%= icon(:gauge, size: 18) %>Vitesse moy.</span>
+        <strong class="stat-tile__value"><%= walk.average_speed_kmh ? speed_label(walk.average_speed_kmh) : "–" %></strong>
+      </div>
+    </div>
+  </section>
+
+  <div class="stat-row">
+    <div class="walk-report__count">
+      <span class="icon-badge icon-badge--md"><%= icon(:steps) %></span>
+      <span class="walk-report__count-label">Vos pas</span>
+      <strong class="walk-report__count-value"><%= count_label(walk.human_steps) %></strong>
+    </div>
+    <div class="walk-report__count walk-report__count--dog">
+      <span class="icon-badge icon-badge--md"><%= icon(:paw) %></span>
+      <span class="walk-report__count-label">Ses pattes</span>
+      <strong class="walk-report__count-value"><%= count_label(walk.dog_paw_steps) %></strong>
+    </div>
+  </div>
+  <p class="walk-report__note">Pas et pattes sont estimés à partir de la distance.</p>
+
+  <div class="d-grid gap-2">
+    <%= link_to new_walk_path(walk: criteria_params(walk)), class: "btn btn-primary" do %>
+      <%= icon(:route, size: 20) %>Nouvelle balade
+    <% end %>
+    <%= link_to "Retour à l'accueil", root_path, class: "btn btn-outline-primary" %>
+  </div>
+</div>

@@ -18,6 +18,10 @@ module IconsHelper
     run: '<circle cx="15" cy="4.5" r="2"/><path d="M5 20l4-1 2-4"/><path d="M11 15l3 2v4"/>' \
          '<path d="M8 10l3-3h4l2 4 3 1"/><path d="M11 7l2 6"/>',
     refresh: '<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4.5h-4.5"/>',
+    calendar: '<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
+    gauge: '<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/>',
+    steps: '<path d="M8 3c2 0 2.5 2.5 2.5 5s-1 4-2.5 4-2.5-1.5-2.5-4S6 3 8 3z"/><path d="M6 15h4.5"/>' \
+           '<path d="M16 9c2 0 2.5 2.5 2.5 5s-1 4-2.5 4-2.5-1.5-2.5-4S14 9 16 9z"/><path d="M14 21h4.5"/>',
     alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><circle cx="12" cy="16.5" r="0.6"/>'
   }.freeze
 

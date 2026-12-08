@@ -11,6 +11,8 @@ Rails.application.routes.draw do
       patch :reroute
       # « Démarrer la balade »
       patch :start
+      # « Terminer la balade » : affiche ensuite le rapport.
+      patch :finish
     end
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

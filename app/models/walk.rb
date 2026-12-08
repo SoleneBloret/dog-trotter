@@ -3,6 +3,10 @@ class Walk < ApplicationRecord
   SPEEDS_KMH = { "walk" => 4.5, "run" => 8.0 }.freeze
   DURATIONS = [15, 20, 30, 45, 60, 90].freeze # minutes
   DISTANCES = [1000, 2000, 3000, 5000, 8000, 10_000].freeze # mètres (à valider)
+  # Rapport : longueur moyenne d'un pas humain (m), selon l'allure.
+  STEP_LENGTHS_M = { "walk" => 0.75, "run" => 1.1 }.freeze
+  # Rapport : longueur d'une foulée du chien (m) selon son gabarit ; une foulée = 4 pattes posées.
+  DOG_STRIDES_M = { "small" => 0.4, "medium" => 0.7, "large" => 1.0 }.freeze
 
   belongs_to :dog
 
@@ -69,6 +73,54 @@ class Walk < ApplicationRecord
     return false unless generated? && route?
 
     update!(started_at: Time.current)
+  end
+
+  # « Terminer » : la balade en cours est terminée.
+  def finish!
+    return false unless in_progress?
+
+    update!(ended_at: Time.current)
+  end
+
+  # --- Rapport (US 8), calculé depuis la balade, sans table dédiée ---
+  # V1 sans suivi GPS : la distance parcourue est celle de la boucle tracée.
+
+  def walked_distance
+    planned_distance || estimated_distance
+  end
+
+  def elapsed_seconds
+    return unless started_at && ended_at
+
+    (ended_at - started_at).round
+  end
+
+  # Durée réelle en minutes (au moins 1 pour une balade terminée).
+  def elapsed_minutes
+    return unless elapsed_seconds
+
+    [(elapsed_seconds / 60.0).round, 1].max
+  end
+
+  # Vitesse moyenne (km/h, 1 décimale) ; nil si la durée est nulle.
+  def average_speed_kmh
+    return unless walked_distance && elapsed_seconds&.positive?
+
+    (walked_distance / 1000.0 / (elapsed_seconds / 3600.0)).round(1)
+  end
+
+  # Estimation : distance ÷ longueur d'un pas (marche ou course).
+  def human_steps
+    return unless walked_distance
+
+    (walked_distance / STEP_LENGTHS_M.fetch(activity)).round
+  end
+
+  # Estimation : distance ÷ foulée du chien (selon son gabarit) × 4 pattes.
+  def dog_paw_steps
+    return unless walked_distance
+
+    (walked_distance / DOG_STRIDES_M.fetch(dog.size) * 4).round
   end
 
   private
