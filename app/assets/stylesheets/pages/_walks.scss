@@ -1,0 +1,37 @@
+// Aperçu du parcours (maquette « Aperçu du parcours » / « aucun parcours »).
+.walk-preview__map {
+  height: 440px;
+  background: #F1EEDF;
+}
+
+.walk-preview__sheet {
+  position: relative;
+  z-index: 1000; // au-dessus des calques Leaflet
+  margin-top: -28px;
+  padding: 22px 20px 24px;
+  background: #FFFDF6;
+  border-top: 2px solid #770523;
+  border-radius: 28px 28px 0 0;
+}
+
+.walk-preview__stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #F9F7EC;
+
+  span { font-size: 12px; color: #025054; }
+  strong { font-size: 24px; color: #770523; }
+}
+
+.walk-preview__error {
+  padding: 14px;
+  border: 2px solid #C2401C;
+  border-radius: 14px;
+  color: #025054;
+
+  strong { color: #770523; }
+}

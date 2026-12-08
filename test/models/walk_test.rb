@@ -30,4 +30,24 @@ class WalkTest < ActiveSupport::TestCase
     assert_equal 4000, build_walk(target_duration: 30, activity: :run).estimated_distance
     assert_equal 40, build_walk(target_distance: 3000).estimated_duration
   end
+
+  test "generate_route! garde la boucle, sa distance et le seed" do
+    walk = walks(:morning)
+    assert walk.generate_route!(seed: 7, generator: round_trip_generator)
+
+    walk.reload
+    assert walk.route?
+    assert_equal 7, walk.seed
+    assert_equal 3120, walk.planned_distance
+    assert_equal 42, walk.planned_duration # 3,12 km à 4,5 km/h
+  end
+
+  test "generate_route! sans parcours : la balade reste sans tracé" do
+    walk = walks(:morning)
+    walk.update!(route_geojson: FakeRoundTrip::GEOJSON, planned_distance: 3000)
+
+    assert_not walk.generate_route!(seed: 8, generator: round_trip_generator(code: "404", body: "{}"))
+    assert_not walk.reload.route?
+    assert_nil walk.planned_distance
+  end
 end

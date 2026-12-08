@@ -1,0 +1,55 @@
+<% content_for :head do %>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<% end %>
+
+<div class="walk-preview">
+  <div class="walk-preview__map"
+       data-controller="route-map"
+       data-route-map-lat-value="<%= @walk.start_lat %>"
+       data-route-map-lng-value="<%= @walk.start_lng %>"
+       data-route-map-geojson-value="<%= @walk.route_geojson.to_json %>"
+       role="img"
+       aria-label="<%= @walk.route? ? "Carte : boucle de balade autour de votre position" : "Carte autour de votre position, sans boucle" %>">
+  </div>
+
+  <div class="walk-preview__sheet container">
+    <% if @walk.route? %>
+      <div class="d-flex align-items-center justify-content-between">
+        <h2>Votre boucle</h2>
+        <div class="d-flex gap-2">
+          <span class="badge rounded-pill"><%= @walk.walk? ? "Marche" : "Course" %></span>
+          <% if @walk.target_duration %>
+            <span class="badge rounded-pill"><%= @walk.target_duration %> min</span>
+          <% else %>
+            <span class="badge rounded-pill"><%= number_with_precision(@walk.target_distance / 1000.0, precision: 1, strip_insignificant_zeros: true) %> km</span>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="d-flex gap-2 my-3">
+        <div class="walk-preview__stat">
+          <span>Distance estimée</span>
+          <strong><%= number_with_precision(@walk.planned_distance / 1000.0, precision: 1) %> km</strong>
+        </div>
+        <div class="walk-preview__stat">
+          <span>Durée estimée</span>
+          <strong><%= @walk.planned_duration %> min</strong>
+        </div>
+      </div>
+
+      <div class="d-grid gap-2">
+        <%# Le bouton « Démarrer la balade » arrive avec l'écran Balade en cours. %>
+        <%= button_to "Autre parcours", reroute_walk_path(@walk), method: :patch, class: "btn btn-outline-primary w-100" %>
+      </div>
+    <% else %>
+      <h2>Pas de boucle cette fois</h2>
+      <div role="alert" class="walk-preview__error my-3">
+        <strong>Le calcul du parcours a échoué</strong>
+        <p class="mb-0">Le service d'itinéraires n'a pas trouvé de boucle depuis ce point, ou ne répond pas. Réessayez, ou changez la durée ou la distance.</p>
+      </div>
+      <div class="d-grid gap-2">
+        <%= button_to "Réessayer", reroute_walk_path(@walk), method: :patch, class: "btn btn-primary w-100" %>
+      </div>
+    <% end %>
+  </div>
+</div>
