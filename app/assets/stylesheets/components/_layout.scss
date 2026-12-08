@@ -1,0 +1,44 @@
+// Mobile first : une colonne de 480 px max, centrée sur grand écran.
+body {
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: $cream;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 8px 20px 32px;
+}
+
+h1, .h1 {
+  font-size: 30px;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+h2, .h2 {
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.text-petrol { color: $petrol; }
+.lead-petrol {
+  margin: 0;
+  font-size: 16px;
+  color: $petrol;
+}
+
+:focus-visible {
+  outline: 3px solid $petrol;
+  outline-offset: 2px;
+}
+
+.visually-hidden-focusable:focus { position: static; }

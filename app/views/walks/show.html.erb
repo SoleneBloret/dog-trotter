@@ -1,6 +1,13 @@
 <% content_for :head do %>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <% end %>
+<%# Pas d'en-tête : la carte occupe le haut de l'écran, avec un bouton retour flottant. %>
+<% content_for :header do %>
+  <%= link_to (@walk.generated? ? new_walk_path(walk: criteria_params(@walk)) : root_path),
+              class: "icon-button walk-preview__back", aria: { label: @walk.generated? ? "Retour aux critères" : "Retour à l'accueil" } do %>
+    <%= icon(:back) %>
+  <% end %>
+<% end %>
 
 <div class="walk-preview">
   <div class="walk-preview__map"
@@ -12,43 +19,63 @@
        aria-label="<%= @walk.route? ? "Carte : boucle de balade autour de votre position" : "Carte autour de votre position, sans boucle" %>">
   </div>
 
-  <div class="walk-preview__sheet container">
-    <% if @walk.route? %>
-      <div class="d-flex align-items-center justify-content-between">
-        <h2>Votre boucle</h2>
+  <div class="walk-preview__sheet">
+    <% if @walk.in_progress? %>
+      <h2>Balade en cours</h2>
+      <div class="stat-row">
+        <div class="stat-tile">
+          <span class="stat-tile__label"><%= icon(:clock, size: 18) %>Temps écoulé</span>
+          <strong class="stat-tile__value" data-controller="stopwatch"
+                  data-stopwatch-started-at-value="<%= @walk.started_at.iso8601 %>">0:00</strong>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-tile__label"><%= icon(:route, size: 18) %>Distance prévue</span>
+          <strong class="stat-tile__value"><%= distance_label(@walk.planned_distance) %></strong>
+        </div>
+      </div>
+      <%# Le bouton « Terminer » et le rapport arrivent avec l'étape suivante (US 7 et 8). %>
+      <%= link_to "Retour à l'accueil", root_path, class: "btn btn-outline-primary w-100" %>
+    <% elsif @walk.route? %>
+      <div class="d-flex align-items-center justify-content-between gap-2">
+        <h2 class="mb-0">Votre boucle</h2>
         <div class="d-flex gap-2">
-          <span class="badge rounded-pill"><%= @walk.walk? ? "Marche" : "Course" %></span>
-          <% if @walk.target_duration %>
-            <span class="badge rounded-pill"><%= @walk.target_duration %> min</span>
-          <% else %>
-            <span class="badge rounded-pill"><%= number_with_precision(@walk.target_distance / 1000.0, precision: 1, strip_insignificant_zeros: true) %> km</span>
-          <% end %>
+          <span class="tag"><%= activity_label(@walk.activity) %></span>
+          <span class="tag"><%= @walk.target_duration ? duration_label(@walk.target_duration) : distance_label(@walk.target_distance) %></span>
         </div>
       </div>
 
-      <div class="d-flex gap-2 my-3">
-        <div class="walk-preview__stat">
-          <span>Distance estimée</span>
-          <strong><%= number_with_precision(@walk.planned_distance / 1000.0, precision: 1) %> km</strong>
+      <div class="stat-row">
+        <div class="stat-tile">
+          <span class="stat-tile__label"><%= icon(:route, size: 18) %>Distance estimée</span>
+          <strong class="stat-tile__value"><%= distance_label(@walk.planned_distance) %></strong>
         </div>
-        <div class="walk-preview__stat">
-          <span>Durée estimée</span>
-          <strong><%= @walk.planned_duration %> min</strong>
+        <div class="stat-tile">
+          <span class="stat-tile__label"><%= icon(:clock, size: 18) %>Durée estimée</span>
+          <strong class="stat-tile__value"><%= duration_label(@walk.planned_duration) %></strong>
         </div>
       </div>
 
       <div class="d-grid gap-2">
-        <%# Le bouton « Démarrer la balade » arrive avec l'écran Balade en cours. %>
-        <%= button_to "Autre parcours", reroute_walk_path(@walk), method: :patch, class: "btn btn-outline-primary w-100" %>
+        <%= button_to start_walk_path(@walk), method: :patch, class: "btn btn-primary w-100", form_class: "d-grid" do %>
+          <%= icon(:paw, size: 20) %>Démarrer la balade
+        <% end %>
+        <%= button_to reroute_walk_path(@walk), method: :patch, class: "btn btn-outline-primary w-100", form_class: "d-grid" do %>
+          <%= icon(:refresh, size: 20) %>Autre parcours
+        <% end %>
       </div>
+      <%= link_to "Modifier les critères", new_walk_path(walk: criteria_params(@walk)), class: "link-petrol align-self-center" %>
     <% else %>
       <h2>Pas de boucle cette fois</h2>
-      <div role="alert" class="walk-preview__error my-3">
-        <strong>Le calcul du parcours a échoué</strong>
-        <p class="mb-0">Le service d'itinéraires n'a pas trouvé de boucle depuis ce point, ou ne répond pas. Réessayez, ou changez la durée ou la distance.</p>
+      <div role="alert" class="error-box">
+        <%= icon(:alert) %>
+        <div>
+          <strong>Le calcul du parcours a échoué</strong>
+          <p>Le service d'itinéraires n'a pas trouvé de boucle depuis ce point, ou ne répond pas. Réessayez, ou changez la durée ou la distance.</p>
+        </div>
       </div>
       <div class="d-grid gap-2">
-        <%= button_to "Réessayer", reroute_walk_path(@walk), method: :patch, class: "btn btn-primary w-100" %>
+        <%= button_to "Réessayer", reroute_walk_path(@walk), method: :patch, class: "btn btn-primary w-100", form_class: "d-grid" %>
+        <%= link_to "Modifier les critères", new_walk_path(walk: criteria_params(@walk)), class: "btn btn-outline-primary w-100" %>
       </div>
     <% end %>
   </div>

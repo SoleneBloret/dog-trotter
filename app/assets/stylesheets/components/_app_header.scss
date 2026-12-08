@@ -1,0 +1,72 @@
+// En-tête des maquettes : logo à gauche, profil (ou « Se connecter ») à droite.
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 20px 20px 8px;
+}
+
+.app-header__title {
+  font-family: $headers-font;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: $burgundy;
+  text-decoration: none;
+  font-family: $headers-font;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+
+  &:hover { color: $burgundy; }
+}
+
+.icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: $peony;
+  color: $burgundy;
+
+  &--sm { width: 34px; height: 34px; }
+  &--md { width: 40px; height: 40px; }
+}
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 10px;
+  border: 1.5px solid $line;
+  background: $surface;
+  color: $burgundy;
+
+  &:hover { color: $petrol; }
+}
+
+.avatar-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: $peony;
+  color: $burgundy;
+}

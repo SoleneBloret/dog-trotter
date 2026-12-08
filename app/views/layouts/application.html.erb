@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
   <head>
     <title><%= content_for(:title) || "Dog Trotter" %></title>
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Dog Trotter">
     <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#F9F7EC">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
@@ -23,9 +24,15 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body><%= render "shared/navbar" %>
-<%= render "shared/flashes" %>
+  <body>
+    <div class="app">
+      <%# Une page peut remplacer l'en-tête (retour + titre) avec content_for :header. %>
+      <%= content_for?(:header) ? yield(:header) : render("shared/navbar") %>
+      <%= render "shared/flashes" %>
 
-    <%= yield %>
+      <main>
+        <%= yield %>
+      </main>
+    </div>
   </body>
 </html>

@@ -1,1 +1,61 @@
-// Specific CSS for your home-page
+// Accueil public (maquette « Accueil ») et tableau de bord.
+.landing {
+  gap: 28px;
+}
+
+.landing__title {
+  font-size: 38px;
+}
+
+.landing__map,
+.dashboard__map {
+  overflow: hidden;
+  background: $map-ground;
+}
+
+.landing__map {
+  border-radius: 28px;
+  border: 2px solid $burgundy;
+  box-shadow: $shadow-sticker;
+}
+
+.dashboard__map { border-radius: 12px; }
+
+.loop-illustration { overflow: hidden; }
+
+.landing__step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+
+  p { font-size: 14px; }
+}
+
+.landing__step-title {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.landing__cta {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 8px;
+  padding: 32px 20px;
+  background: $burgundy;
+  color: $peony;
+
+  h2 { font-size: 26px; font-weight: 800; color: $peony; }
+  p { font-size: 15px; }
+}
+
+.landing__footer {
+  padding: 20px;
+  font-size: 13px;
+  color: $petrol;
+
+  p:last-child { font-size: 12px; }
+}
+
+.dashboard__subtitle { font-size: 20px; }

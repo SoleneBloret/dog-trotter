@@ -1,0 +1,13 @@
+<%# Illustration de la maquette : une boucle sur un fond de carte stylisé (décorative). %>
+<% height = local_assigns.fetch(:height, 300) %>
+<div class="loop-illustration" style="height: <%= height %>px">
+  <svg width="100%" height="<%= height %>" viewBox="0 0 390 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" style="display: block">
+  <rect width="390" height="300" fill="#F1EEDF"></rect>
+  <path d="M230 40c60-10 120 14 136 60s-14 86-66 90-92-20-98-68 -10-74 28-82z" fill="#D0D996"></path>
+  <path d="M20 300c30-20 80-16 96 10s-6 54-40 56-60-10-64-34 -4-24 8-32z" fill="#D0D996"></path>
+  <path d="M0 90H390M0 220H390M0 330H390M80 0V300M170 0V300M290 0V300M0 170L390 40M0 240L390 160" stroke="#FFFFFF" stroke-width="9" fill="none"></path>
+  <path d="M95 330C60 280 76 210 140 186S226 120 272 106 352 140 334 202 270 280 218 300 140 352 95 330z" stroke="#FFFFFF" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+  <path d="M95 330C60 280 76 210 140 186S226 120 272 106 352 140 334 202 270 280 218 300 140 352 95 330z" stroke="#DD4E28" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+  <circle cx="95" cy="330" r="11" fill="#DD4E28" stroke="#FFFFFF" stroke-width="4"></circle>
+  </svg>
+</div>

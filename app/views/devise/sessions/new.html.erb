@@ -1,20 +1,26 @@
-<h2>Log in</h2>
-
-<%= simple_form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
-  <div class="form-inputs">
-    <%= f.input :email,
-                required: false,
-                autofocus: true,
-                input_html: { autocomplete: "email" } %>
-    <%= f.input :password,
-                required: false,
-                input_html: { autocomplete: "current-password" } %>
-    <%= f.input :remember_me, as: :boolean if devise_mapping.rememberable? %>
+<div class="screen">
+  <div class="d-flex flex-column gap-2">
+    <h1 class="mb-0">Bon retour !</h1>
+    <p class="lead-petrol">Connectez-vous pour retrouver votre chien et vos balades.</p>
   </div>
 
-  <div class="form-actions">
-    <%= f.button :submit, "Log in" %>
-  </div>
-<% end %>
+  <%= simple_form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+    <div class="form-inputs">
+      <%= f.input :email, label: "E-mail", required: false, autofocus: true,
+                  placeholder: "vous@exemple.fr", input_html: { autocomplete: "email" } %>
+      <%= f.input :password, label: "Mot de passe", required: false,
+                  input_html: { autocomplete: "current-password" } %>
+      <%= f.input :remember_me, label: "Rester connecté", as: :boolean if devise_mapping.rememberable? %>
+    </div>
 
-<%= render "devise/shared/links" %>
+    <div class="form-actions d-grid gap-3">
+      <%= link_to "Mot de passe oublié ?", new_password_path(resource_name), class: "link-petrol justify-self-end text-end" %>
+      <%= f.button :submit, "Se connecter", class: "btn btn-primary w-100" %>
+    </div>
+  <% end %>
+
+  <hr class="my-0" style="border-color: #EADFD0; opacity: 1;">
+  <p class="text-center text-petrol mb-0">
+    Pas encore de compte ? <%= link_to "Créer un compte", new_registration_path(resource_name), class: "fw-bold" %>
+  </p>
+</div>

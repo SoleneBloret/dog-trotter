@@ -1,0 +1,120 @@
+<% content_for :title, "Nouvelle balade · Dog Trotter" %>
+<% content_for :header do %>
+  <header class="app-header">
+    <%= link_to root_path, class: "icon-button", aria: { label: "Retour à l'accueil" } do %>
+      <%= icon(:back) %>
+    <% end %>
+    <span class="app-header__title">Nouvelle balade</span>
+    <span class="app-header__spacer" aria-hidden="true"></span>
+  </header>
+<% end %>
+
+<% distance_mode = distance_mode?(@walk) %>
+
+<%= form_with model: @walk, class: "screen criteria",
+              data: { controller: "walk-criteria", walk_criteria_speeds_value: walk_speeds_json,
+                      action: "change->walk-criteria#refresh submit->walk-criteria#submit" } do |f| %>
+  <%= f.hidden_field :start_lat, data: { walk_criteria_target: "lat" } %>
+  <%= f.hidden_field :start_lng, data: { walk_criteria_target: "lng" } %>
+
+  <div class="plain-card criteria__position" data-walk-criteria-target="positionCard">
+    <span class="icon-badge icon-badge--md"><%= icon(:pin) %></span>
+    <div class="d-flex flex-column flex-grow-1">
+      <span class="criteria__caption">Départ et arrivée</span>
+      <strong data-walk-criteria-target="positionLabel" aria-live="polite">Recherche de votre position…</strong>
+    </div>
+    <span class="text-petrol"><%= icon(:locate) %></span>
+  </div>
+
+  <div role="alert" class="error-box" data-walk-criteria-target="positionError" hidden>
+    <%= icon(:alert) %>
+    <div>
+      <strong>Nous n'avons pas accès à votre position</strong>
+      <p>La boucle part de l'endroit où vous êtes. Autorisez la localisation pour dog-trotter dans les réglages de votre navigateur, puis réessayez.</p>
+      <button type="button" class="btn btn-outline-primary btn-sm-outline mt-2" data-action="walk-criteria#locate">Réessayer</button>
+    </div>
+  </div>
+
+  <% if @walk.errors.any? %>
+    <div role="alert" class="error-box">
+      <%= icon(:alert) %>
+      <div>
+        <strong>La balade n'a pas pu être créée</strong>
+        <p><%= @walk.errors.full_messages.to_sentence %>.</p>
+      </div>
+    </div>
+  <% end %>
+
+  <fieldset>
+    <legend class="criteria__legend">Je choisis par…</legend>
+    <div class="segmented">
+      <label class="segmented__option">
+        <%= radio_button_tag :mode, "duration", !distance_mode, data: { walk_criteria_target: "mode" } %>
+        Durée
+      </label>
+      <label class="segmented__option">
+        <%= radio_button_tag :mode, "distance", distance_mode, data: { walk_criteria_target: "mode" } %>
+        Distance
+      </label>
+    </div>
+  </fieldset>
+
+  <%# Le panneau du mode non choisi est désactivé : ses champs ne partent pas avec le formulaire. %>
+  <%= tag.fieldset data: { walk_criteria_target: "durationPanel" }, hidden: distance_mode, disabled: distance_mode do %>
+    <legend class="criteria__sublegend">Temps disponible</legend>
+    <div class="chips">
+      <% Walk::DURATIONS.each do |minutes| %>
+        <label class="chip">
+          <%= f.radio_button :target_duration, minutes %>
+          <%= duration_label(minutes) %>
+        </label>
+      <% end %>
+    </div>
+  <% end %>
+
+  <%= tag.fieldset data: { walk_criteria_target: "distancePanel" }, hidden: !distance_mode, disabled: !distance_mode do %>
+    <legend class="criteria__sublegend">Distance souhaitée</legend>
+    <div class="chips">
+      <% Walk::DISTANCES.each do |meters| %>
+        <label class="chip">
+          <%= f.radio_button :target_distance, meters %>
+          <%= distance_label(meters) %>
+        </label>
+      <% end %>
+    </div>
+  <% end %>
+
+  <fieldset>
+    <legend class="criteria__legend">Type de sortie</legend>
+    <div class="activity-choices">
+      <% Walk.activities.each_key do |activity| %>
+        <label class="activity-choice">
+          <%= f.radio_button :activity, activity %>
+          <span class="activity-choice__name"><%= icon(activity, size: 20) %><%= activity_label(activity) %></span>
+          <span class="activity-choice__speed">≈ <%= number_with_precision(Walk::SPEEDS_KMH[activity], precision: 1, strip_insignificant_zeros: true, separator: ",") %> km/h</span>
+        </label>
+      <% end %>
+    </div>
+  </fieldset>
+
+  <div class="estimate" data-walk-criteria-target="estimate" aria-live="polite">
+    <%= icon(:route) %>
+    <span>
+      <% speed = Walk::SPEEDS_KMH.fetch(@walk.activity.to_s, Walk::SPEEDS_KMH["walk"]) %>
+      <% if distance_mode %>
+        Durée estimée : <strong>≈ <%= duration_label((@walk.target_distance / 1000.0 / speed * 60).round) %></strong>
+      <% elsif @walk.target_duration %>
+        Distance estimée : <strong>≈ <%= distance_label(@walk.target_duration / 60.0 * speed * 1000) %></strong>
+      <% else %>
+        Choisissez une durée
+      <% end %>
+      <%= @walk.run? ? "en courant" : "à pied" %>
+    </span>
+  </div>
+
+  <p class="text-petrol mb-0">La boucle part de votre position et vous y ramène.</p>
+
+  <button type="submit" class="btn btn-primary w-100" data-walk-criteria-target="submit">
+    <%= icon(:route, size: 20) %>Je pars !
+  </button>
+<% end %>

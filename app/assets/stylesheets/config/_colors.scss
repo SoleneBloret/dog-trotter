@@ -1,10 +1,15 @@
-// Define variables for your color scheme
+// Charte « dog-trotter » (design system des maquettes V1).
+$cream: #F9F7EC;              // fond de page
+$surface: #FFFDF6;            // cartes, feuilles du bas, champs
+$burgundy: #770523;           // texte principal, titres, bouton principal
+$petrol: #025054;             // texte secondaire, libellés, bordures de champs
+$peony: #FAD2E1;              // texte du bouton principal, pastilles d'icônes
+$pistachio: #D0D996;          // étiquettes, encadré d'estimation
+$blood-orange: #DD4E28;       // tracé de la boucle, ombres sticker (jamais de texte dessus)
+$blood-orange-dark: #C2401C;  // erreurs (bordure + icône)
+$map-ground: #F1EEDF;         // fond de carte
+$line: #EADFD0;               // séparateurs décoratifs uniquement
+$white: #FFFFFF;
 
-// For example:
-$red: #FD1015;
-$blue: #0D6EFD;
-$yellow: #FFC65A;
-$orange: #E67E22;
-$green: #1EDD88;
-$gray: #0E0000;
-$light-gray: #F4F4F4;
+$shadow-sticker: 6px 6px 0 $blood-orange;
+$shadow-button: 3px 3px 0 $blood-orange;

@@ -1,0 +1,45 @@
+<div class="screen landing">
+  <section class="d-flex flex-column gap-3 align-items-start">
+    <span class="tag">Balades en boucle autour de chez vous</span>
+    <h1 class="landing__title mb-0">Chaque balade, un nouveau chemin.</h1>
+    <p class="lead-petrol">dog-trotter génère une boucle autour de vous, selon votre temps et l'envie du jour. Fini les mêmes trottoirs, place aux découvertes.</p>
+  </section>
+
+  <div class="d-grid gap-3">
+    <%= link_to "Créer mon compte", new_user_registration_path, class: "btn btn-primary" %>
+    <%= link_to "Se connecter", new_user_session_path, class: "btn btn-outline-primary" %>
+  </div>
+
+  <figure class="landing__map mb-0">
+    <%= render "loop_illustration", height: 300 %>
+    <figcaption class="visually-hidden">Exemple de boucle de balade sur une carte</figcaption>
+  </figure>
+
+  <section class="d-flex flex-column gap-3" aria-labelledby="how-it-works">
+    <h2 id="how-it-works" class="mb-0">Comment ça marche</h2>
+    <% [
+      [:clock, "1. Choisissez votre temps", "Une durée ou une distance, marche ou course."],
+      [:route, "2. Découvrez une boucle", "Un nouveau parcours autour de vous, qui revient à votre point de départ."],
+      [:paw, "3. Recevez votre rapport", "Temps, distance, vitesse, pas… et pattes."]
+    ].each do |icon_name, title, text| %>
+      <div class="landing__step">
+        <span class="icon-badge"><%= icon(icon_name) %></span>
+        <div>
+          <h3 class="landing__step-title"><%= title %></h3>
+          <p class="text-petrol mb-0"><%= text %></p>
+        </div>
+      </div>
+    <% end %>
+  </section>
+</div>
+
+<section class="landing__cta">
+  <h2 class="mb-0">Prêts pour une nouvelle balade ?</h2>
+  <p class="mb-0">Créez votre compte et le profil de votre chien en une minute.</p>
+  <%= link_to "Commencer", new_user_registration_path, class: "btn btn-peony" %>
+</section>
+
+<footer class="landing__footer">
+  <p class="mb-1">Fait à Nantes · Projet portfolio</p>
+  <p class="mb-0">Cartes : © OpenStreetMap contributors · Itinéraires : openrouteservice</p>
+</footer>
