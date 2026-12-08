@@ -1,5 +1,5 @@
 class WalksController < ApplicationController
-  before_action :set_walk, only: %i[show reroute start]
+  before_action :set_walk, only: %i[show reroute start finish]
 
   # Écran « Critères de balade » : 45 min (ou 3 km) à pied par défaut, ou les critères de la balade affichée.
   def new
@@ -37,6 +37,15 @@ class WalksController < ApplicationController
       redirect_to @walk, notice: "C'est parti ! Bonne balade."
     else
       redirect_to @walk, alert: "Cette balade ne peut pas démarrer."
+    end
+  end
+
+  # La page de la balade terminée est le rapport.
+  def finish
+    if @walk.finish!
+      redirect_to @walk
+    else
+      redirect_to @walk, alert: "Cette balade n'est pas en cours."
     end
   end
 

@@ -34,3 +34,85 @@
   h2 { margin: 0; }
   .stat-tile { background: $cream; }
 }
+
+// Rapport de balade (maquette « Rapport »).
+.walk-report {
+  gap: 20px;
+
+  h1 { font-size: 30px; }
+}
+
+.walk-report__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: $petrol;
+}
+
+.walk-report__map {
+  height: 160px;
+  border-radius: 14px;
+  border: 1.5px solid $line;
+  overflow: hidden;
+  background: $map-ground;
+}
+
+.walk-report__figures {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1.5px solid $line;
+  background: $surface;
+}
+
+.walk-report__label {
+  margin: 0;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: $petrol;
+}
+
+.walk-report__count {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1.5px solid $line;
+  background: $surface;
+
+  // Les pattes du chien : la carte mise en avant (sticker).
+  &--dog {
+    background: $peony;
+    border: 2px solid $burgundy;
+    box-shadow: $shadow-sticker;
+
+    .icon-badge { background: $surface; }
+    .walk-report__count-label { color: $burgundy; }
+  }
+}
+
+.walk-report__count-label {
+  font-size: 13px;
+  color: $petrol;
+}
+
+.walk-report__count-value {
+  font-family: $headers-font;
+  font-size: 26px;
+  font-weight: 800;
+  color: $burgundy;
+}
+
+.walk-report__note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: $petrol;
+}

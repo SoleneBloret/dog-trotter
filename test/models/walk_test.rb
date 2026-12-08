@@ -50,4 +50,35 @@ class WalkTest < ActiveSupport::TestCase
     assert_not walk.reload.route?
     assert_nil walk.planned_distance
   end
+
+  test "finish! ne termine qu'une balade en cours" do
+    walk = walks(:morning)
+    assert_not walk.finish!
+
+    walk.update!(started_at: 40.minutes.ago)
+    assert walk.finish!
+    assert walk.finished?
+    assert_not walk.finish!
+  end
+
+  test "chiffres du rapport" do
+    walk = walks(:morning) # Rex : gabarit moyen, marche
+    walk.update!(planned_distance: 3150, started_at: Time.zone.parse("2026-12-08 10:00"),
+                 ended_at: Time.zone.parse("2026-12-08 10:45"))
+
+    assert_equal 3150, walk.walked_distance
+    assert_equal 45, walk.elapsed_minutes
+    assert_equal 4.2, walk.average_speed_kmh
+    assert_equal 4200, walk.human_steps # 3150 / 0,75
+    assert_equal 18_000, walk.dog_paw_steps # 3150 / 0,7 × 4
+  end
+
+  test "rapport d'une balade terminée aussitôt" do
+    walk = walks(:morning)
+    now = Time.current
+    walk.update!(planned_distance: 3000, started_at: now, ended_at: now)
+
+    assert_equal 1, walk.elapsed_minutes
+    assert_nil walk.average_speed_kmh
+  end
 end

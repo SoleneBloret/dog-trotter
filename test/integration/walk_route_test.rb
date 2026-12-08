@@ -47,4 +47,30 @@ class WalkRouteTest < ActionDispatch::IntegrationTest
     get walk_path(walks(:morning))
     assert_response :not_found
   end
+
+  test "Terminer : la balade en cours affiche son rapport" do
+    walk = walks(:morning)
+    walk.update!(route_geojson: FakeRoundTrip::GEOJSON, planned_distance: 3000, started_at: 30.minutes.ago)
+
+    get walk_path(walk)
+    assert_select "button", /Terminer la balade/
+
+    patch finish_walk_path(walk)
+    assert_redirected_to walk_path(walk)
+    assert walk.reload.finished?
+
+    follow_redirect!
+    assert_select "h1", /Bravo, Rex et vous/
+    assert_select ".stat-tile__value", "40 min" # estimé : 3 km à 4,5 km/h
+    assert_select ".stat-tile__value", "30 min"
+    assert_select ".stat-tile__value", "6 km/h"
+    assert_select "a", "Nouvelle balade"
+  end
+
+  test "Terminer une balade qui n'a pas démarré" do
+    walk = walks(:morning)
+    patch finish_walk_path(walk)
+    assert_redirected_to walk_path(walk)
+    assert_not walk.reload.finished?
+  end
 end

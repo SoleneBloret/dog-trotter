@@ -15,6 +15,21 @@ module WalksHelper
     "#{km} km"
   end
 
+  # 4.3 → « 4,3 km/h »
+  def speed_label(kmh)
+    "#{number_with_precision(kmh, precision: 1, strip_insignificant_zeros: true, separator: ',')} km/h"
+  end
+
+  # 12345 → « 12 345 » (espace fine insécable, typographie française)
+  def count_label(number)
+    number_with_delimiter(number, delimiter: "\u202F")
+  end
+
+  # « 8 décembre 2026 »
+  def walk_date_label(time)
+    "#{time.day} #{PagesHelper::MONTHS[time.month - 1]} #{time.year}"
+  end
+
   def activity_label(activity)
     ACTIVITY_LABELS.fetch(activity.to_s)
   end
