@@ -1,5 +1,8 @@
-<div class="container py-4">
-  <h2>Créer un compte</h2>
+<div class="screen">
+  <div class="d-flex flex-column gap-2">
+    <h1 class="mb-0">Créer un compte</h1>
+    <p class="lead-petrol">Quelques infos, puis le profil de votre chien.</p>
+  </div>
 
   <%= simple_form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
     <%= f.error_notification %>
@@ -23,5 +26,7 @@
     </div>
   <% end %>
 
-  <p class="mt-3">Déjà inscrit ? <%= link_to "Se connecter", new_session_path(resource_name) %></p>
+  <p class="text-center text-petrol mb-0">
+    Déjà inscrit ? <%= link_to "Se connecter", new_session_path(resource_name), class: "fw-bold" %>
+  </p>
 </div>

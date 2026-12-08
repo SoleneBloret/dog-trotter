@@ -1,14 +1,6 @@
-<% if notice %>
-  <div class="alert alert-info alert-dismissible fade show m-1" role="alert">
-    <%= notice %>
-    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
-    </button>
-  </div>
-<% end %>
-<% if alert %>
-  <div class="alert alert-warning alert-dismissible fade show m-1" role="alert">
-    <%= alert %>
-    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
-    </button>
+<% { notice: notice, alert: alert }.compact_blank.each do |type, message| %>
+  <div class="flash flash--<%= type %> alert-dismissible fade show" role="<%= type == :alert ? "alert" : "status" %>">
+    <span><%= message %></span>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
   </div>
 <% end %>

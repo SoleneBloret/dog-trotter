@@ -1,0 +1,21 @@
+.form-control,
+.form-select {
+  min-height: 50px;
+}
+
+.form-label,
+label.form-label {
+  font-size: 14px;
+}
+
+.invalid-feedback {
+  color: $blood-orange-dark;
+  font-weight: 600;
+}
+
+// simple_form : l'erreur globale reprend le style des encadrés d'erreur.
+.alert-danger {
+  background: $surface;
+  border: 2px solid $blood-orange-dark;
+  color: $burgundy;
+}

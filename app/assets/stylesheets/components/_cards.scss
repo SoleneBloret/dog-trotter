@@ -1,0 +1,95 @@
+// Carte mise en avant : contour burgundy 2 px + ombre sticker.
+.sticker-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 2px solid $burgundy;
+  background: $surface;
+  box-shadow: $shadow-sticker;
+
+  h2 { margin: 0; }
+  p { margin: 0; color: $petrol; font-size: 15px; }
+}
+
+.plain-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1.5px solid $line;
+  background: $surface;
+  color: $burgundy;
+  text-decoration: none;
+}
+
+// Chiffre clé (tableau de bord, aperçu).
+.stat-tile {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 12px;
+  background: $cream;
+
+  &--outlined { background: $surface; border: 1.5px solid $line; }
+
+  &__label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: $petrol;
+  }
+
+  &__value {
+    font-family: $headers-font;
+    font-size: 24px;
+    line-height: 1.1;
+    font-weight: 700;
+    color: $burgundy;
+  }
+}
+
+.stat-row {
+  display: flex;
+  gap: 10px;
+}
+
+// Étiquette pistache (texte burgundy).
+.tag {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: $pistachio;
+  color: $burgundy;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+// Encadré d'erreur : bordure blood-orange-dark + icône.
+.error-box {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px;
+  border-radius: 14px;
+  border: 2px solid $blood-orange-dark;
+  background: $surface;
+  color: $petrol;
+  font-size: 14px;
+
+  svg { flex-shrink: 0; color: $blood-orange-dark; }
+  strong { display: block; color: $burgundy; font-size: 15px; }
+  p { margin: 4px 0 0; }
+}
+
+.map-attribution {
+  font-size: 11px;
+  color: $petrol;
+}

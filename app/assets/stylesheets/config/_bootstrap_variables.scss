@@ -1,28 +1,56 @@
-// This is where you override default Bootstrap variables
-// 1. Find all Bootstrap variables that you can override at the end of each component's documentation under the `Sass variables` anchor
-// e.g. here are the ones you can override for the navbar https://getbootstrap.com/docs/5.3/components/navbar/#sass-variables
-// 2. These variables are defined with default value (see https://robots.thoughtbot.com/sass-default)
-// 3. You can override them below!
+// Variables Bootstrap alignées sur la charte dog-trotter.
+// Liste des variables : https://getbootstrap.com/docs/5.3/customize/sass/
 
 // General style
 $font-family-sans-serif: $body-font;
 $headings-font-family:   $headers-font;
-$body-bg:                $light-gray;
+$headings-font-weight:   800;
+$headings-color:         $burgundy;
+$body-bg:                $cream;
+$body-color:             $burgundy;
 $font-size-base:         1rem;
+$line-height-base:       1.5;
+$link-color:             $burgundy;
+$link-hover-color:       $petrol;
 
 // Colors
-$body-color: $gray;
-$primary:    $blue;
-$success:    $green;
-$info:       $yellow;
-$danger:     $red;
-$warning:    $orange;
+$primary:   $burgundy;
+$secondary: $petrol;
+$success:   $petrol;
+$info:      $pistachio;
+$warning:   $blood-orange-dark;
+$danger:    $blood-orange-dark;
+$light:     $surface;
 
-// Buttons & inputs' radius
-$border-radius-sm:            .0625rem;
-$border-radius:               .125rem;
-$border-radius-lg:            .25rem;
-$border-radius-xl:            .5rem;
-$border-radius-xxl:           1rem;
+// Rayons (radius-sm 10 px, radius-md 14 px, radius-lg 28 px)
+$border-radius:     10px;
+$border-radius-sm:  8px;
+$border-radius-lg:  14px;
+$border-radius-xl:  28px;
+$border-radius-xxl: 28px;
 
-// Override other variables below!
+// Boutons et champs
+$btn-font-weight:          700;
+$btn-padding-y:            .75rem;
+$btn-padding-x:            1.25rem;
+$btn-border-width:         2px;
+$input-bg:                 $surface;
+$input-color:              $burgundy;
+$input-border-color:       $petrol;
+$input-border-width:       1.5px;
+$input-padding-y:          .75rem;
+$input-padding-x:          .875rem;
+$input-focus-border-color: $petrol;
+$input-focus-box-shadow:   0 0 0 3px rgba($petrol, .25);
+$form-label-font-weight:   600;
+$form-label-color:         $burgundy;
+$form-text-color:          $petrol;
+$form-check-input-checked-bg-color: $burgundy;
+$form-check-input-checked-border-color: $burgundy;
+$form-check-input-border:  1.5px solid $petrol;
+
+// Divers
+$dropdown-bg:            $surface;
+$dropdown-link-color:    $burgundy;
+$dropdown-border-color:  $line;
+$badge-font-weight:      600;

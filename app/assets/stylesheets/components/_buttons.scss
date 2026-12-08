@@ -1,0 +1,46 @@
+// Bouton principal : fond burgundy, texte peony, ombre sticker orange.
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+}
+
+.btn-primary {
+  --bs-btn-color: #{$peony};
+  --bs-btn-hover-color: #{$peony};
+  --bs-btn-active-color: #{$peony};
+  --bs-btn-disabled-color: #{$peony};
+  box-shadow: $shadow-button;
+
+  &:active { box-shadow: none; transform: translate(2px, 2px); }
+}
+
+.btn-outline-primary {
+  --bs-btn-hover-color: #{$peony};
+  --bs-btn-active-color: #{$peony};
+  background: transparent;
+}
+
+// Variante sur fond burgundy (bandeau « Prêts pour une nouvelle balade ? »).
+.btn-peony {
+  --bs-btn-bg: #{$peony};
+  --bs-btn-border-color: #{$peony};
+  --bs-btn-color: #{$burgundy};
+  --bs-btn-hover-bg: #{$surface};
+  --bs-btn-hover-border-color: #{$surface};
+  --bs-btn-hover-color: #{$burgundy};
+}
+
+.btn-sm-outline {
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+.link-petrol {
+  font-size: 14px;
+  font-weight: 600;
+  color: $petrol;
+}

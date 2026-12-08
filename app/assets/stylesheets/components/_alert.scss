@@ -1,6 +1,17 @@
-.alert {
-  position: fixed;
-  bottom: 16px;
-  right: 16px;
-  z-index: 1000;
+// Messages flash : bandeau en haut de colonne, couleurs de la charte.
+.flash {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 8px 20px 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  color: $burgundy;
+
+  &--notice { background: $pistachio; }
+  &--alert { background: $surface; border: 2px solid $blood-orange-dark; }
+
+  .btn-close { flex-shrink: 0; }
 }
