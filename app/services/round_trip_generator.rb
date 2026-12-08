@@ -7,7 +7,7 @@ require "json"
 #   RoundTripGenerator.new.call(lat: 48.8566, lng: 2.3522, length: 3000, seed: 42)
 #   # => #<data Result geojson={...}, distance=3120, duration=2246>
 class RoundTripGenerator
-  ENDPOINT = URI("https://api.openrouteservice.org/v2/directions/foot-walking/geojson")
+  ENDPOINT = URI("https://api.heigit.org/openrouteservice/v2/directions/foot-walking/geojson")
   # Nombre de points posés en cercle autour du départ : plus il y en a, plus la boucle est ronde.
   POINTS = 5
 

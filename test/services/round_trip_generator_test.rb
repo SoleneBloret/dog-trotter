@@ -5,7 +5,7 @@ class RoundTripGeneratorTest < ActiveSupport::TestCase
     http = FakeRoundTrip::Http.new
     result = RoundTripGenerator.new(api_key: "k", http: http).call(lat: 48.8566, lng: 2.3522, length: 3000, seed: 42)
 
-    assert_equal "/v2/directions/foot-walking/geojson", http.uri.path
+    assert_equal "/openrouteservice/v2/directions/foot-walking/geojson", http.uri.path
     assert_equal "k", http.headers["Authorization"]
     assert_equal [ [ 2.3522, 48.8566 ] ], http.body["coordinates"], "ORS attend [lng, lat]"
     assert_equal({ "length" => 3000, "points" => 5, "seed" => 42 }, http.body.dig("options", "round_trip"))
