@@ -114,4 +114,17 @@ class WalkTest < ActiveSupport::TestCase
     assert_equal([ 11, 0, 10 ], walk.route_steps.map { |step| step["type"] })
     assert_empty build_walk(target_duration: 30).route_steps
   end
+
+  test "balade démarrée puis terminée sans bouger : 0 km, pas la boucle prévue" do
+    walk = walks(:morning)
+    walk.update!(route_geojson: FakeRoundTrip::GEOJSON, planned_distance: 3500)
+    walk.start!
+    walk.record_track!([ TRACK.first ]) # une seule position : aucun déplacement
+    walk.update!(ended_at: walk.started_at + 1.minute)
+
+    assert walk.tracked?
+    assert_equal 0, walk.walked_distance
+    assert_equal 0, walk.human_steps
+    assert_in_delta 0, walk.average_speed_kmh
+  end
 end

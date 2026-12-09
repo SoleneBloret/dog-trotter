@@ -113,4 +113,16 @@ class WalkRouteTest < ActionDispatch::IntegrationTest
     assert_select ".walk-report__note", /Parcours modifié en route : \+0,3 km/
     assert_select "[data-route-map-track-value]"
   end
+
+  test "Terminer sans avoir bougé : le rapport affiche 0 km réel" do
+    walk = walks(:morning)
+    walk.update!(route_geojson: FakeRoundTrip::GEOJSON, planned_distance: 3500)
+    patch start_walk_path(walk)
+
+    patch finish_walk_path(walk), params: { track: { points: [ [ 2.3522, 48.8566 ] ], detoured: false }.to_json }
+    follow_redirect!
+    assert_select ".stat-tile--real .stat-tile__value", "0 km"
+    assert_select ".walk-report__note", /Aucun déplacement mesuré par le GPS/
+    assert_select ".walk-report__count-value", text: "0", count: 2
+  end
 end
