@@ -18,7 +18,7 @@ module WalksHelper
 
   # Écart distance réelle − prévue : « +0,4 km », « -0,2 km » ; nil sous 50 m (« 0 km » n'apprend rien).
   def distance_gap_label(walk)
-    gap = walk.actual_distance - (walk.planned_distance || walk.estimated_distance)
+    gap = walk.walked_distance - (walk.planned_distance || walk.estimated_distance)
     return if gap.abs < 50
 
     "#{gap.negative? ? '-' : '+'}#{distance_label(gap.abs)}"

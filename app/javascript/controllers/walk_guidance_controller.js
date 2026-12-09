@@ -8,8 +8,8 @@ const ORANGE = "#DD4E28"
 const BURGUNDY = "#770523"
 const PEONY = "#FAD2E1"
 
-const MIN_STEP_M = 5          // on n'enregistre pas les micro-déplacements (bruit GPS)
-const MAX_ACCURACY_M = 50     // positions trop imprécises ignorées
+const MIN_STEP_M = 10         // on n'enregistre pas les micro-déplacements (bruit GPS)
+const MAX_ACCURACY_M = 30     // positions trop imprécises ignorées
 const SYNC_EVERY_MS = 20000   // envoi du tracé au serveur
 
 // Flèches du bandeau selon le type d'étape openrouteservice
@@ -110,15 +110,17 @@ export default class extends Controller {
 
   onPosition({ coords }) {
     if (coords.accuracy > MAX_ACCURACY_M) return
-    this.addPoint([coords.longitude, coords.latitude], { save: true })
+    this.addPoint([coords.longitude, coords.latitude], { save: true, accuracy: coords.accuracy })
     this.render()
     if (this.follow) this.centerOn(this.position)
   }
 
-  addPoint(point, { save }) {
+  // Immobile, le GPS « dérive » de quelques mètres autour de la position réelle :
+  // un point n'est gardé que s'il s'éloigne du précédent de plus que la précision annoncée.
+  addPoint(point, { save, accuracy = 0 }) {
     const last = this.track[this.track.length - 1]
     this.position = point
-    if (last && haversine(last, point) < MIN_STEP_M) return
+    if (last && haversine(last, point) < Math.max(MIN_STEP_M, accuracy)) return
     this.track.push(point)
     if (save) this.pending.push(point)
     this.tracker.update(point)

@@ -74,7 +74,8 @@ class Walk < ApplicationRecord
   def start!
     return false unless generated? && route?
 
-    update!(started_at: Time.current)
+    # Tracé vide dès le départ : la distance réelle partira de 0, même si le GPS ne mesure rien.
+    update!(started_at: Time.current, track: [], actual_distance: 0)
   end
 
   # « Terminer » : la balade en cours est terminée.
@@ -85,13 +86,14 @@ class Walk < ApplicationRecord
   end
 
   # --- Rapport (US 8), calculé depuis la balade, sans table dédiée ---
-  # La distance parcourue est celle mesurée par GPS ; sans tracé, celle de la boucle prévue.
+  # La distance parcourue est celle mesurée par GPS (0 si l'on n'a pas bougé).
+  # Les balades d'avant le guidage n'ont pas de tracé : on garde la boucle prévue.
 
   def walked_distance
-    actual_distance&.positive? ? actual_distance : (planned_distance || estimated_distance)
+    tracked? ? actual_distance.to_i : (planned_distance || estimated_distance)
   end
 
-  def actual_distance? = actual_distance.to_i.positive?
+  def tracked? = !track.nil?
 
   def elapsed_seconds
     return unless started_at && ended_at

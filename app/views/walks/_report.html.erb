@@ -27,7 +27,7 @@
          data-route-map-geojson-value="<%= walk.route_geojson.to_json %>"
          data-route-map-track-value="<%= (walk.track || []).to_json %>"
          role="img"
-         aria-label="<%= walk.actual_distance? ? "Carte : boucle prévue en orange, tracé réel en petrol" : "Carte de la boucle effectuée" %>">
+         aria-label="<%= walk.tracked? ? "Carte : boucle prévue en orange, tracé réel en petrol" : "Carte de la boucle effectuée" %>">
     </div>
   <% end %>
 
@@ -45,7 +45,7 @@
         </div>
       </div>
     </div>
-    <% if walk.actual_distance? %>
+    <% if walk.tracked? %>
       <div class="d-flex flex-column gap-2">
         <h2 class="walk-report__label">Distance</h2>
         <div class="stat-row">
@@ -55,12 +55,13 @@
           </div>
           <div class="stat-tile stat-tile--real">
             <span class="stat-tile__label"><span class="legend-dot legend-dot--done"></span>Réelle</span>
-            <strong class="stat-tile__value"><%= distance_label(walk.actual_distance) %></strong>
+            <strong class="stat-tile__value"><%= distance_label(walk.walked_distance) %></strong>
           </div>
         </div>
         <p class="walk-report__note d-flex align-items-center gap-2">
           <%= icon(:gauge, size: 16) %>
           <span>
+            <% if walk.walked_distance.zero? %>Aucun déplacement mesuré par le GPS. <% end %>
             <% if walk.detoured? %>Parcours modifié en route<%= " : #{distance_gap_label(walk)}" if distance_gap_label(walk) %>. <% end %>Vitesse moy. <%= walk.average_speed_kmh ? speed_label(walk.average_speed_kmh) : "–" %>
           </span>
         </p>
