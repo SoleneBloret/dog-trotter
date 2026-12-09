@@ -1,5 +1,6 @@
 module WalksHelper
   ACTIVITY_LABELS = { "walk" => "Marche", "run" => "Course" }.freeze
+  WEEKDAYS = %w[dimanche lundi mardi mercredi jeudi vendredi samedi].freeze # index = Date#wday
 
   # 45 → « 45 min », 60 → « 1 h », 90 → « 1 h 30 »
   def duration_label(minutes)
@@ -28,6 +29,16 @@ module WalksHelper
   # « 8 décembre 2026 »
   def walk_date_label(time)
     "#{time.day} #{PagesHelper::MONTHS[time.month - 1]} #{time.year}"
+  end
+
+  # « Mardi 8 décembre » (historique : l'année est dans le titre du mois)
+  def walk_day_label(time)
+    "#{WEEKDAYS[time.wday].capitalize} #{time.day} #{PagesHelper::MONTHS[time.month - 1]}"
+  end
+
+  # Sous-titre d'un mois de l'historique : « 2 balades · 6,2 km »
+  def month_summary_label(walks)
+    "#{pluralize(walks.size, 'balade')} · #{distance_label(walks.sum(&:walked_distance))}"
   end
 
   def activity_label(activity)

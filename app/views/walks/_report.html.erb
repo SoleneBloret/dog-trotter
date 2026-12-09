@@ -2,7 +2,7 @@
 <% content_for :title, "Rapport de balade · Dog Trotter" %>
 <% content_for :header do %>
   <header class="app-header">
-    <%= link_to root_path, class: "icon-button", aria: { label: "Retour à l'accueil" } do %>
+    <%= link_to walks_path, class: "icon-button", aria: { label: "Retour à mes balades" } do %>
       <%= icon(:back) %>
     <% end %>
     <span class="app-header__title">Rapport</span>

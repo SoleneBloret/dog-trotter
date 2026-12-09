@@ -59,3 +59,11 @@
 }
 
 .dashboard__subtitle { font-size: 20px; }
+
+.dashboard__history {
+  min-height: 56px;
+  font-size: 16px;
+  font-weight: 700;
+
+  &:hover { color: $burgundy; border-color: $petrol; }
+}
