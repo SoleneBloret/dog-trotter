@@ -93,3 +93,10 @@
   font-size: 11px;
   color: $petrol;
 }
+
+// Rapport : la distance réelle mise en avant (sticker peony).
+.stat-tile--real {
+  background: $peony;
+  border: 2px solid $burgundy;
+  box-shadow: $shadow-button;
+}

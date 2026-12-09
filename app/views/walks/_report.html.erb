@@ -25,8 +25,9 @@
          data-route-map-lat-value="<%= walk.start_lat %>"
          data-route-map-lng-value="<%= walk.start_lng %>"
          data-route-map-geojson-value="<%= walk.route_geojson.to_json %>"
+         data-route-map-track-value="<%= (walk.track || []).to_json %>"
          role="img"
-         aria-label="Carte de la boucle effectuée">
+         aria-label="<%= walk.actual_distance? ? "Carte : boucle prévue en orange, tracé réel en petrol" : "Carte de la boucle effectuée" %>">
     </div>
   <% end %>
 
@@ -44,6 +45,27 @@
         </div>
       </div>
     </div>
+    <% if walk.actual_distance? %>
+      <div class="d-flex flex-column gap-2">
+        <h2 class="walk-report__label">Distance</h2>
+        <div class="stat-row">
+          <div class="stat-tile">
+            <span class="stat-tile__label"><span class="legend-dot legend-dot--todo"></span>Prévue</span>
+            <strong class="stat-tile__value"><%= distance_label(walk.planned_distance || walk.estimated_distance) %></strong>
+          </div>
+          <div class="stat-tile stat-tile--real">
+            <span class="stat-tile__label"><span class="legend-dot legend-dot--done"></span>Réelle</span>
+            <strong class="stat-tile__value"><%= distance_label(walk.actual_distance) %></strong>
+          </div>
+        </div>
+        <p class="walk-report__note d-flex align-items-center gap-2">
+          <%= icon(:gauge, size: 16) %>
+          <span>
+            <% if walk.detoured? %>Parcours modifié en route<%= " : #{distance_gap_label(walk)}" if distance_gap_label(walk) %>. <% end %>Vitesse moy. <%= walk.average_speed_kmh ? speed_label(walk.average_speed_kmh) : "–" %>
+          </span>
+        </p>
+      </div>
+    <% else %>
     <div class="stat-row">
       <div class="stat-tile">
         <span class="stat-tile__label"><%= icon(:route, size: 18) %>Distance</span>
@@ -54,6 +76,7 @@
         <strong class="stat-tile__value"><%= walk.average_speed_kmh ? speed_label(walk.average_speed_kmh) : "–" %></strong>
       </div>
     </div>
+    <% end %>
   </section>
 
   <div class="stat-row">

@@ -16,6 +16,14 @@ module WalksHelper
     "#{km} km"
   end
 
+  # Écart distance réelle − prévue : « +0,4 km », « -0,2 km » ; nil sous 50 m (« 0 km » n'apprend rien).
+  def distance_gap_label(walk)
+    gap = walk.actual_distance - (walk.planned_distance || walk.estimated_distance)
+    return if gap.abs < 50
+
+    "#{gap.negative? ? '-' : '+'}#{distance_label(gap.abs)}"
+  end
+
   # 4.3 → « 4,3 km/h »
   def speed_label(kmh)
     "#{number_with_precision(kmh, precision: 1, strip_insignificant_zeros: true, separator: ',')} km/h"

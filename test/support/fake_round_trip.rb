@@ -4,7 +4,16 @@ module FakeRoundTrip
     "type" => "FeatureCollection",
     "features" => [ {
       "type" => "Feature",
-      "properties" => { "summary" => { "distance" => 3120.4, "duration" => 2246.5 } },
+      "properties" => {
+        "summary" => { "distance" => 3120.4, "duration" => 2246.5 },
+        "segments" => [ {
+          "steps" => [
+            { "type" => 11, "instruction" => "Dirigez-vous vers le nord-est", "way_points" => [ 0, 1 ] },
+            { "type" => 0, "instruction" => "Tournez à gauche sur Rue des Lilas", "way_points" => [ 1, 2 ] },
+            { "type" => 10, "instruction" => "Arrivée", "way_points" => [ 2, 2 ] }
+          ]
+        } ]
+      },
       "geometry" => { "type" => "LineString", "coordinates" => [ [ 2.3522, 48.8566 ], [ 2.36, 48.86 ], [ 2.3522, 48.8566 ] ] }
     } ]
   }.freeze

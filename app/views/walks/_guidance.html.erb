@@ -1,0 +1,68 @@
+<%# Balade en cours avec guidage : carte plein écran, bandeau du prochain virage, progression. %>
+<%# Sur la carte, la boucle déjà parcourue passe en petrol (détours compris), le reste à faire reste orange. %>
+<% content_for :header do %><span hidden></span><% end %>
+
+<div class="walk-guide"
+     data-controller="walk-guidance"
+     data-walk-guidance-geojson-value="<%= walk.route_geojson.to_json %>"
+     data-walk-guidance-lat-value="<%= walk.start_lat %>"
+     data-walk-guidance-lng-value="<%= walk.start_lng %>"
+     data-walk-guidance-track-value="<%= (walk.track || []).to_json %>"
+     data-walk-guidance-detoured-value="<%= walk.detoured %>"
+     data-walk-guidance-track-url-value="<%= track_walk_path(walk) %>"
+     data-walk-guidance-speed-value="<%= Walk::SPEEDS_KMH.fetch(walk.activity) / 3.6 %>">
+  <div class="walk-guide__map" data-walk-guidance-target="map"
+       role="img" aria-label="Carte : la boucle, la partie déjà parcourue et votre position"></div>
+
+  <div class="walk-guide__toolbar">
+    <%= link_to root_path, class: "icon-button walk-guide__back", aria: { label: "Retour à l'accueil" } do %>
+      <%= icon(:back) %>
+    <% end %>
+    <button type="button" class="walk-guide__recenter" data-action="walk-guidance#recenter">
+      <%= icon(:locate, size: 18) %>Recentrer
+    </button>
+  </div>
+
+  <div class="turn-banner" data-walk-guidance-target="banner" aria-live="polite">
+    <span class="turn-banner__icon" data-walk-guidance-target="bannerIcon"><%= icon(:locate, size: 28) %></span>
+    <div class="turn-banner__text">
+      <strong class="turn-banner__title" data-walk-guidance-target="bannerTitle">Recherche de votre position…</strong>
+      <span class="turn-banner__detail" data-walk-guidance-target="bannerDetail">Autorisez la localisation pour être guidé.</span>
+    </div>
+  </div>
+
+  <div class="walk-guide__sheet" data-walk-guidance-target="sheet">
+    <div class="d-flex align-items-center justify-content-between gap-2">
+      <h2>Balade en cours</h2>
+      <strong class="walk-guide__percent" data-walk-guidance-target="percent">0 %</strong>
+    </div>
+    <div class="walk-guide__progress" role="progressbar" aria-label="Avancée sur la boucle"
+         aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-walk-guidance-target="progress">
+      <span data-walk-guidance-target="progressBar"></span>
+    </div>
+    <div class="stat-row">
+      <div class="stat-tile">
+        <span class="stat-tile__label"><span class="legend-dot legend-dot--done"></span>Parcouru</span>
+        <strong class="stat-tile__value" data-walk-guidance-target="walked">0 km</strong>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-tile__label"><span class="legend-dot legend-dot--todo"></span>Restant</span>
+        <strong class="stat-tile__value" data-walk-guidance-target="remaining"><%= distance_label(walk.planned_distance) %></strong>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-tile__label">Temps</span>
+        <strong class="stat-tile__value" data-controller="stopwatch"
+                data-stopwatch-started-at-value="<%= walk.started_at.iso8601 %>">0:00</strong>
+      </div>
+    </div>
+    <div class="estimate">
+      <%= icon(:clock, size: 20) %>
+      <span>Retour au départ vers <strong data-walk-guidance-target="eta">…</strong></span>
+    </div>
+    <%= form_with url: finish_walk_path(walk), method: :patch, class: "d-grid",
+                  data: { turbo_confirm: "Terminer la balade ?", action: "submit->walk-guidance#beforeFinish turbo:submit-end->walk-guidance#afterFinish" } do %>
+      <%= hidden_field_tag :track, "", data: { walk_guidance_target: "trackField" } %>
+      <button type="submit" class="btn btn-primary w-100"><%= icon(:paw, size: 20) %>Terminer la balade</button>
+    <% end %>
+  </div>
+</div>

@@ -12,6 +12,8 @@ Rails.application.routes.draw do
       patch :reroute
       # « Démarrer la balade »
       patch :start
+      # Guidage : le navigateur envoie les positions GPS de la balade en cours.
+      patch :track
       # « Terminer la balade » : affiche ensuite le rapport.
       patch :finish
     end

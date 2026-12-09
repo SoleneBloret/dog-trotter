@@ -1,9 +1,10 @@
 import { Controller } from "@hotwired/stimulus"
 import * as L from "leaflet"
 
-// Affiche la boucle (GeoJSON renvoyé par openrouteservice) sur un fond OpenStreetMap.
+// Affiche la boucle (GeoJSON renvoyé par openrouteservice) sur un fond OpenStreetMap,
+// et le tracé réel de la balade quand il existe.
 export default class extends Controller {
-  static values = { lat: Number, lng: Number, geojson: Object }
+  static values = { lat: Number, lng: Number, geojson: Object, track: Array }
 
   connect() {
     const start = [this.latValue, this.lngValue]
@@ -18,6 +19,11 @@ export default class extends Controller {
     if (this.hasGeojsonValue && this.geojsonValue.features) {
       const route = L.geoJSON(this.geojsonValue, { style: { color: "#DD4E28", weight: 6 } }).addTo(this.map)
       this.map.fitBounds(route.getBounds(), { padding: [24, 24] })
+    }
+
+    // Rapport : le tracé réel (GPS) en petrol par-dessus la boucle prévue.
+    if (this.trackValue.length > 1) {
+      L.polyline(this.trackValue.map(([lng, lat]) => [lat, lng]), { color: "#025054", weight: 5, lineJoin: "round" }).addTo(this.map)
     }
 
     L.circleMarker(start, { radius: 9, color: "#FFFFFF", weight: 4, fillColor: "#DD4E28", fillOpacity: 1 }).addTo(this.map)

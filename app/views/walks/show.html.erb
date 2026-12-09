@@ -3,6 +3,8 @@
 <% end %>
 <% if @walk.finished? %>
   <%= render "report", walk: @walk %>
+<% elsif @walk.in_progress? && @walk.route? %>
+  <%= render "guidance", walk: @walk %>
 <% else %>
   <%# Pas d'en-tête : la carte occupe le haut de l'écran, avec un bouton retour flottant. %>
   <% content_for :header do %>

@@ -81,4 +81,37 @@ class WalkTest < ActiveSupport::TestCase
     assert_equal 1, walk.elapsed_minutes
     assert_nil walk.average_speed_kmh
   end
+
+  # ~111 m entre deux points espacés de 0,001° de latitude.
+  TRACK = [ [ 2.3522, 48.8566 ], [ 2.3522, 48.8576 ], [ 2.3522, 48.8586 ] ].freeze
+
+  test "record_track! garde le tracé GPS et calcule le km réel" do
+    walk = walks(:morning)
+    walk.update!(route_geojson: FakeRoundTrip::GEOJSON, planned_distance: 3000, started_at: 10.minutes.ago)
+
+    walk.record_track!(TRACK.first(2))
+    assert_in_delta 111, walk.reload.actual_distance, 1
+    assert_not walk.detoured?
+
+    walk.record_track!(TRACK + [ [ "x", 1 ], [ 500, 1 ] ], detoured: "true")
+    assert_equal TRACK, walk.reload.track, "points déjà reçus et points invalides ignorés"
+    assert_in_delta 222, walk.actual_distance, 1
+    assert walk.detoured?
+    assert_equal walk.actual_distance, walk.walked_distance
+  end
+
+  test "record_track! refusé hors balade en cours" do
+    assert_not walks(:morning).record_track!(TRACK)
+  end
+
+  test "sans tracé GPS, la distance parcourue reste celle de la boucle" do
+    walk = build_walk(target_duration: 30, planned_distance: 3000, actual_distance: 0)
+    assert_equal 3000, walk.walked_distance
+  end
+
+  test "étapes de guidage de la boucle" do
+    walk = build_walk(target_duration: 30, route_geojson: FakeRoundTrip::GEOJSON)
+    assert_equal([ 11, 0, 10 ], walk.route_steps.map { |step| step["type"] })
+    assert_empty build_walk(target_duration: 30).route_steps
+  end
 end
