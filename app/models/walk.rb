@@ -8,6 +8,8 @@ class Walk < ApplicationRecord
   # Rapport : longueur d'une foulée du chien (m) selon son gabarit ; une foulée = 4 pattes posées.
   DOG_STRIDES_M = { "small" => 0.4, "medium" => 0.7, "large" => 1.0 }.freeze
 
+  include Tracking
+
   belongs_to :dog
 
   enum :activity, { walk: 0, run: 1 }, validate: true
@@ -83,11 +85,13 @@ class Walk < ApplicationRecord
   end
 
   # --- Rapport (US 8), calculé depuis la balade, sans table dédiée ---
-  # V1 sans suivi GPS : la distance parcourue est celle de la boucle tracée.
+  # La distance parcourue est celle mesurée par GPS ; sans tracé, celle de la boucle prévue.
 
   def walked_distance
-    planned_distance || estimated_distance
+    actual_distance&.positive? ? actual_distance : (planned_distance || estimated_distance)
   end
+
+  def actual_distance? = actual_distance.to_i.positive?
 
   def elapsed_seconds
     return unless started_at && ended_at

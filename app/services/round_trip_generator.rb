@@ -40,7 +40,9 @@ class RoundTripGenerator
     {
       coordinates: [[lng.to_f, lat.to_f]], # ORS attend [longitude, latitude]
       options: { round_trip: { length: length.to_i, points: POINTS, seed: seed.to_i } },
-      instructions: false
+      # Guidage : étapes (virages) en français dans properties.segments[].steps du GeoJSON.
+      instructions: true,
+      language: "fr"
     }
   end
 

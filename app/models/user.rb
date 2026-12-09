@@ -14,7 +14,7 @@ class User < ApplicationRecord
     month_walks = walks.finished.where(ended_at: at.all_month)
     {
       count: month_walks.size,
-      distance: month_walks.sum(:planned_distance),
+      distance: month_walks.sum(&:walked_distance), # km réel (GPS) quand il existe
       minutes: (month_walks.sum { |walk| walk.ended_at - walk.started_at } / 60).round
     }
   end

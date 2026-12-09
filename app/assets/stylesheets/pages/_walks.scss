@@ -175,3 +175,152 @@
   background: $peony;
   color: $burgundy;
 }
+
+// Balade en cours avec guidage (maquette « Guidage · option A ajustée »).
+// Carte plein écran ; boutons, bandeau de virage et feuille posés par-dessus.
+.walk-guide {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.walk-guide__map {
+  position: absolute;
+  inset: 0;
+  background: $map-ground;
+}
+
+.walk-guide__toolbar {
+  position: absolute;
+  z-index: 1001; // au-dessus de la carte Leaflet
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.walk-guide__back {
+  width: 48px;
+  height: 48px;
+  border: 2px solid $burgundy;
+}
+
+.walk-guide__recenter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 2px solid $burgundy;
+  border-radius: 999px;
+  background: $surface;
+  color: $burgundy;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+// Prochain virage : sous les boutons, au-dessus de la carte.
+.turn-banner {
+  position: absolute;
+  z-index: 1001;
+  top: 76px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: $burgundy;
+  color: $peony;
+  box-shadow: 4px 4px 0 $blood-orange;
+}
+
+.turn-banner__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: $peony;
+  color: $burgundy;
+}
+
+.turn-banner__text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.turn-banner__title {
+  font-family: $headers-font;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.turn-banner__detail {
+  font-size: 14px;
+  line-height: 1.3;
+
+  &:empty { display: none; }
+}
+
+.walk-guide__sheet {
+  position: absolute;
+  z-index: 1000;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 20px 24px;
+  background: $surface;
+  border-top: 2px solid $burgundy;
+  border-radius: 28px 28px 0 0;
+
+  h2 { margin: 0; }
+  .stat-tile { background: $cream; padding: 10px 12px; }
+  .stat-tile__value { font-size: 22px; }
+}
+
+.walk-guide__percent {
+  font-family: $headers-font;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+// Progression : petrol = parcouru, orange = reste à faire (mêmes couleurs que la carte).
+.walk-guide__progress {
+  position: relative;
+  height: 14px;
+  border-radius: 999px;
+  background: $blood-orange;
+  overflow: hidden;
+
+  span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0;
+    border-radius: 999px;
+    background: $petrol;
+    transition: width 0.4s ease;
+  }
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+
+  &--done { background: $petrol; }
+  &--todo { background: $blood-orange; }
+}

@@ -9,6 +9,8 @@ class RoundTripGeneratorTest < ActiveSupport::TestCase
     assert_equal "k", http.headers["Authorization"]
     assert_equal [ [ 2.3522, 48.8566 ] ], http.body["coordinates"], "ORS attend [lng, lat]"
     assert_equal({ "length" => 3000, "points" => 5, "seed" => 42 }, http.body.dig("options", "round_trip"))
+    assert http.body["instructions"], "étapes de guidage demandées"
+    assert_equal "fr", http.body["language"]
 
     assert_equal 3120, result.distance
     assert_equal 2247, result.duration

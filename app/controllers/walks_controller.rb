@@ -1,5 +1,5 @@
 class WalksController < ApplicationController
-  before_action :set_walk, only: %i[show reroute start finish]
+  before_action :set_walk, only: %i[show reroute start track finish]
 
   # Écran « Mes balades » : les balades terminées, de la plus récente à la plus ancienne, groupées par mois.
   def index
@@ -46,8 +46,19 @@ class WalksController < ApplicationController
     end
   end
 
+  # Guidage : positions GPS reçues pendant la balade (JSON : { points: [[lng, lat], …], detoured: bool }).
+  def track
+    if @walk.record_track!(params[:points], detoured: params[:detoured])
+      render json: { actual_distance: @walk.actual_distance }
+    else
+      head :unprocessable_content
+    end
+  end
+
   # La page de la balade terminée est le rapport.
+  # Le formulaire envoie les dernières positions pas encore transmises (champ track, JSON).
   def finish
+    record_last_positions
     if @walk.finish!
       redirect_to @walk
     else
@@ -56,6 +67,15 @@ class WalksController < ApplicationController
   end
 
   private
+
+  def record_last_positions
+    return if params[:track].blank?
+
+    data = JSON.parse(params[:track])
+    @walk.record_track!(data["points"], detoured: data["detoured"]) if data.is_a?(Hash)
+  rescue JSON::ParserError
+    nil
+  end
 
   def set_walk
     @walk = current_user.walks.find(params[:id])
